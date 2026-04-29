@@ -1,0 +1,45 @@
+# Roadmap: Sentiment Analysis on Product Reviews
+
+Phased execution plan for the sentiment analysis project.
+
+## Milestone 1: Core Analysis Notebook
+
+Build and verify the full sentiment analysis pipeline.
+
+### Phase 1: Setup & Data Loading
+Initialize the notebook, import libraries, and load the initial dataset.
+- [ ] Initialize `sentiment_analysis.ipynb`
+- [ ] Implement data loading with `nrows=5000`
+- [ ] Initial data exploration (head, shape, columns)
+- **Status**: Pending
+
+### Phase 2: Data Cleaning
+Clean the dataset to ensure quality analysis.
+- [ ] Handle nulls and duplicates
+- [ ] Filter columns to essential features
+- **Status**: Pending
+
+### Phase 3: Sentiment Analysis
+Implement the core NLP logic using TextBlob.
+- [ ] Polarity calculation
+- [ ] Sentiment classification
+- **Status**: Pending
+
+### Phase 4: Visualizations & Insights
+Generate charts and extract business patterns.
+- [ ] Create sentiment count bar chart
+- [ ] Create distribution pie chart
+- [ ] Create rating vs sentiment analysis
+- [ ] Generate textual insights and recommendations
+- **Status**: Pending
+
+### Phase 5: Final Review & Export
+Polish the notebook and save outputs.
+- [ ] Save cleaned data and charts
+- [ ] Final code cleanup and commenting
+- [ ] Verify against all requirements
+- **Status**: Pending
+
+---
+*Roadmap defined: 2026-04-29*
+*Last updated: 2026-04-29 after initial definition*
