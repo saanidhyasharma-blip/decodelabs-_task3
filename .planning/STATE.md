@@ -5,7 +5,7 @@
 See: [.planning/PROJECT.md](file:///c:/Users/Saanidhya%20sharma/OneDrive%20-%20kiit.ac.in/Desktop/internship%20work/.planning/PROJECT.md) (updated 2026-04-29)
 
 **Core value:** Extract meaningful insights from customer reviews by automatically classifying sentiment and visualizing patterns to support business decision-making.
-**Current focus:** Phase 2: Data Cleaning
+**Current focus:** Phase 3: Sentiment Analysis
 
 ## Milestone Progress
 
@@ -15,9 +15,9 @@ See: [.planning/PROJECT.md](file:///c:/Users/Saanidhya%20sharma/OneDrive%20-%20k
 
 ## Active Phase
 
-**Phase 2: Data Cleaning**
-- [ ] Handle nulls and duplicates
-- [ ] Filter columns to essential features
+**Phase 3: Sentiment Analysis**
+- [ ] Polarity calculation
+- [ ] Sentiment classification
 
 ## Context Memory
 

@@ -15,9 +15,9 @@ Initialize the notebook, import libraries, and load the initial dataset.
 
 ### Phase 2: Data Cleaning
 Clean the dataset to ensure quality analysis.
-- [ ] Handle nulls and duplicates
-- [ ] Filter columns to essential features
-- **Status**: Pending
+- [x] Handle nulls and duplicates
+- [x] Filter columns to essential features
+- **Status**: Complete
 
 ### Phase 3: Sentiment Analysis
 Implement the core NLP logic using TextBlob.
