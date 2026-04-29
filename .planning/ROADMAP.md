@@ -27,11 +27,11 @@ Implement the core NLP logic using TextBlob.
 
 ### Phase 4: Visualizations & Insights
 Generate charts and extract business patterns.
-- [ ] Create sentiment count bar chart
-- [ ] Create distribution pie chart
-- [ ] Create rating vs sentiment analysis
-- [ ] Generate textual insights and recommendations
-- **Status**: Pending
+- [x] Create sentiment count bar chart
+- [x] Create distribution pie chart
+- [x] Create rating vs sentiment analysis
+- [x] Generate textual insights and recommendations
+- **Status**: Complete
 
 ### Phase 5: Final Review & Export
 Polish the notebook and save outputs.

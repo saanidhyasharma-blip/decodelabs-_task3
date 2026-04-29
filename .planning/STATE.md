@@ -5,7 +5,7 @@
 See: [.planning/PROJECT.md](file:///c:/Users/Saanidhya%20sharma/OneDrive%20-%20kiit.ac.in/Desktop/internship%20work/.planning/PROJECT.md) (updated 2026-04-29)
 
 **Core value:** Extract meaningful insights from customer reviews by automatically classifying sentiment and visualizing patterns to support business decision-making.
-**Current focus:** Phase 4: Visualizations & Insights
+**Current focus:** Phase 5: Final Review & Export
 
 ## Milestone Progress
 
@@ -15,11 +15,10 @@ See: [.planning/PROJECT.md](file:///c:/Users/Saanidhya%20sharma/OneDrive%20-%20k
 
 ## Active Phase
 
-**Phase 4: Visualizations & Insights**
-- [ ] Create sentiment count bar chart
-- [ ] Create distribution pie chart
-- [ ] Create rating vs sentiment analysis
-- [ ] Generate textual insights and recommendations
+**Phase 5: Final Review & Export**
+- [ ] Review notebook comments
+- [ ] Ensure all charts are saved correctly
+- [ ] Export final findings
 
 ## Context Memory
 
