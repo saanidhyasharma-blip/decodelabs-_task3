@@ -2,11 +2,11 @@
 
 ## What This Is
 
-A Jupyter Notebook project focused on performing sentiment analysis on product reviews. It processes a dataset of reviews to extract and display key information, providing a foundation for understanding customer feedback.
+A Jupyter Notebook project that performs sentiment analysis on product reviews using NLP techniques. The project processes review data, classifies sentiment, visualizes trends, and generates actionable business insights.
 
 ## Core Value
 
-Enable quick and clear insights into product review data through automated sentiment analysis and structured data exploration.
+Extract meaningful insights from customer reviews by automatically classifying sentiment (Positive, Negative, Neutral) and visualizing patterns to support business decision-making.
 
 ## Requirements
 
@@ -16,19 +16,35 @@ Enable quick and clear insights into product review data through automated senti
 
 ### Active
 
-- [ ] Import required libraries: pandas
-- [ ] Load the dataset "Reviews.csv" from local directory
-- [ ] Load only first 5000 rows using nrows parameter
-- [ ] Display first 10 rows of dataset
-- [ ] Print shape (rows and columns)
-- [ ] Show column names clearly
-- [ ] Ensure code is clean and well-commented
-- [ ] Ensure output is properly formatted
+- [ ] Import required libraries: pandas, matplotlib, seaborn, TextBlob
+- [ ] Load dataset (first 5000 rows)
+- [ ] Explore dataset (head, shape, columns)
+- [ ] Clean data:
+   - Remove null/empty reviews
+   - Remove duplicates
+   - Keep only review text and rating
+- [ ] Perform sentiment analysis:
+   - Calculate polarity using TextBlob
+   - Classify into Positive, Negative, Neutral
+- [ ] Create visualizations:
+   - Bar chart (sentiment count)
+   - Pie chart (percentage distribution)
+   - Custom chart (rating vs sentiment OR word analysis)
+- [ ] Generate insights:
+   - % of positive reviews
+   - Common complaints
+   - Observations
+   - Business recommendation
+- [ ] Save outputs:
+   - Clean dataset
+   - Charts as PNG
+   - Notebook + summary file
 
 ### Out of Scope
 
-- [Advanced NLP] — Initial focus is on data loading and basic exploration.
-- [Visualizations] — Focus is on structured data output for now.
+- Advanced NLP models (like BERT, transformers)
+- Real-time deployment or web app
+- Full dataset processing (beyond 5000 rows)
 
 ## Context
 
@@ -37,7 +53,7 @@ Enable quick and clear insights into product review data through automated senti
 
 ## Constraints
 
-- **Tech Stack**: Python, Pandas, Jupyter Notebook.
+- **Tech Stack**: Python, Pandas, Matplotlib, Seaborn, TextBlob, Jupyter Notebook.
 - **Dataset**: Must be named `Reviews.csv`.
 
 ## Key Decisions
@@ -46,6 +62,7 @@ Enable quick and clear insights into product review data through automated senti
 |----------|-----------|---------|
 | Use Pandas | Standard library for data manipulation and CSV loading. | — Pending |
 | Limit to 5000 rows | Ensures quick iteration during initial setup and analysis. | — Pending |
+| Use TextBlob for sentiment analysis | Simple and effective for beginner NLP tasks | — Pending |
 
 ## Evolution
 
@@ -65,4 +82,5 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-29 after initialization*
+*Last updated: 2026-04-29 after project refinement*
+
