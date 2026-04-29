@@ -21,9 +21,9 @@ Clean the dataset to ensure quality analysis.
 
 ### Phase 3: Sentiment Analysis
 Implement the core NLP logic using TextBlob.
-- [ ] Polarity calculation
-- [ ] Sentiment classification
-- **Status**: Pending
+- [x] Polarity calculation
+- [x] Sentiment classification
+- **Status**: Complete
 
 ### Phase 4: Visualizations & Insights
 Generate charts and extract business patterns.
