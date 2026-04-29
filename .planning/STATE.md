@@ -5,7 +5,7 @@
 See: [.planning/PROJECT.md](file:///c:/Users/Saanidhya%20sharma/OneDrive%20-%20kiit.ac.in/Desktop/internship%20work/.planning/PROJECT.md) (updated 2026-04-29)
 
 **Core value:** Extract meaningful insights from customer reviews by automatically classifying sentiment and visualizing patterns to support business decision-making.
-**Current focus:** Phase 1: Setup & Data Loading
+**Current focus:** Phase 2: Data Cleaning
 
 ## Milestone Progress
 
@@ -15,10 +15,9 @@ See: [.planning/PROJECT.md](file:///c:/Users/Saanidhya%20sharma/OneDrive%20-%20k
 
 ## Active Phase
 
-**Phase 1: Setup & Data Loading**
-- [ ] Initialize `sentiment_analysis.ipynb`
-- [ ] Implement data loading with `nrows=5000`
-- [ ] Initial data exploration (head, shape, columns)
+**Phase 2: Data Cleaning**
+- [ ] Handle nulls and duplicates
+- [ ] Filter columns to essential features
 
 ## Context Memory
 

@@ -8,10 +8,10 @@ Build and verify the full sentiment analysis pipeline.
 
 ### Phase 1: Setup & Data Loading
 Initialize the notebook, import libraries, and load the initial dataset.
-- [ ] Initialize `sentiment_analysis.ipynb`
-- [ ] Implement data loading with `nrows=5000`
-- [ ] Initial data exploration (head, shape, columns)
-- **Status**: Pending
+- [x] Initialize `sentiment_analysis.ipynb`
+- [x] Implement data loading with `nrows=5000`
+- [x] Initial data exploration (head, shape, columns)
+- **Status**: Complete
 
 ### Phase 2: Data Cleaning
 Clean the dataset to ensure quality analysis.
