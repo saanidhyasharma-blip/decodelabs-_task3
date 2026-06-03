@@ -7,7 +7,7 @@ This roadmap defines the implementation path for the AI Course Recommendation Sy
 ## Phases
 
 - [x] **Phase 1: Recommendation Engine & Dataset** - Build the course CSV dataset and TF-IDF recommender script
-- [ ] **Phase 2: Backend REST API** - Construct the Flask server and configure the recommendation endpoints
+- [x] **Phase 2: Backend REST API** - Construct the Flask server and configure the recommendation endpoints
 - [ ] **Phase 3: Interactive Dashboard UI & Visualizations** - Create the futuristic frontend with interest selector and Chart.js plots
 - [ ] **Phase 4: Polish & Documentation** - Code cleanup, advanced UX features, and technical README documentation
 
@@ -36,7 +36,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 02-01: Build Flask backend and API routing
+- [x] 02-01: Build Flask backend and API routing
 
 ### Phase 3: Interactive Dashboard UI & Visualizations
 **Goal**: Build a stunning, portfolio-ready interactive user interface with dynamic visualizations.
@@ -73,6 +73,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Recommendation Engine & Dataset | 1/1 | Complete | 2026-06-03 |
-| 2. Backend REST API | 0/1 | Not started | - |
+| 2. Backend REST API | 1/1 | Complete | 2026-06-03 |
 | 3. Interactive Dashboard UI & Visualizations | 0/1 | Not started | - |
 | 4. Polish & Documentation | 0/1 | Not started | - |
