@@ -1,45 +1,78 @@
-# Roadmap
+# Roadmap: AI Tech Course Recommendation System
 
-## Milestone: v1.0 — Initial Iris Flower Predictor Release
+## Overview
 
-| Phase | Name | Goal | Requirements | Success Criteria |
-|---|---|---|---|---|
-| 1 | Machine Learning Pipeline | Preprocess data, train KNN model, export serialized model, and generate evaluation plots | `ML-01`, `ML-02`, `ML-03`, `ML-04` | 3 success criteria |
-| 2 | Backend REST API | Implement Flask backend, loading the serialized model to expose `/predict` endpoint | `BACK-01`, `BACK-02`, `BACK-03` | 2 success criteria |
-| 3 | Modern UI Dashboard | Build futuristic dark-mode UI with glassmorphism, input sliders, prediction reveal, and interactive plots | `UI-01`, `UI-02`, `UI-03`, `UI-04`, `UI-05` | 4 success criteria |
-| 4 | Polish & Documentation | Final code cleanup, styling polish, and generation of a professional README.md | `POL-01` | 2 success criteria |
+This roadmap defines the implementation path for the AI Course Recommendation System. The project begins with establishing the core dataset and content-based recommendation logic using TF-IDF and Cosine Similarity. We then wrap this engine in a Flask backend REST API, build a futuristic glassmorphic UI frontend, and finish with animations, visualizations using Chart.js, and thorough documentation.
 
----
+## Phases
+
+- [ ] **Phase 1: Recommendation Engine & Dataset** - Build the course CSV dataset and TF-IDF recommender script
+- [ ] **Phase 2: Backend REST API** - Construct the Flask server and configure the recommendation endpoints
+- [ ] **Phase 3: Interactive Dashboard UI & Visualizations** - Create the futuristic frontend with interest selector and Chart.js plots
+- [ ] **Phase 4: Polish & Documentation** - Code cleanup, advanced UX features, and technical README documentation
 
 ## Phase Details
 
-### Phase 1: Machine Learning Pipeline
-- **Goal**: Implement the complete data preprocessing, training, and evaluation workflow.
-- **Requirements**: `ML-01`, `ML-02`, `ML-03`, `ML-04`
-- **Success Criteria**:
-  1. `train_model.py` runs successfully, shuffling and splitting Scikit-learn's Iris dataset (80/20 split).
-  2. Model persists `iris_model.pkl` and `scaler.pkl` in the `model/` directory.
-  3. Evaluation metrics (accuracy, precision, recall, f1) are printed and confusion matrix heatmap and dataset scatter plots are saved under `static/images/` or `model/`.
+### Phase 1: Recommendation Engine & Dataset
+**Goal**: Build the complete text vectorization and cosine similarity recommendation logic using pandas and scikit-learn.
+**Depends on**: Nothing
+**Requirements**: `DATA-01`, `ENG-01`, `ENG-02`, `ENG-03`
+**Success Criteria**:
+  1. A structured CSV dataset with 30-50 courses containing title, tags, description, category, difficulty, rating, and duration exists.
+  2. `recommender.py` successfully parses course data, performs tokenization/vectorization, and calculates cosine similarity.
+  3. Recommendation output is correctly ranked, containing no duplicates, and returning proper match percentages.
+**Plans**: 1 plan
+
+Plans:
+- [ ] 01-01: Build dataset CSV and recommendation engine logic
 
 ### Phase 2: Backend REST API
-- **Goal**: Set up the Flask server to host the ML prediction endpoints.
-- **Requirements**: `BACK-01`, `BACK-02`, `BACK-03`
-- **Success Criteria**:
-  1. Flask server runs on port 5000 and serves static templates.
-  2. `POST /predict` accepts Iris feature dimensions as JSON and returns the correct class prediction (Setosa, Versicolor, Virginica) and confidence score.
+**Goal**: Set up the Flask server to host recommendation endpoints.
+**Depends on**: Phase 1
+**Requirements**: `BACK-01`, `BACK-02`
+**Success Criteria**:
+  1. Flask server runs on port 5000 and correctly manages routes and templates.
+  2. `POST /recommend` receives array of user interests as JSON and responds with ranked course matches and scores.
+**Plans**: 1 plan
 
-### Phase 3: Modern UI Dashboard
-- **Goal**: Create an outstanding, portfolio-ready visual dashboard.
-- **Requirements**: `UI-01`, `UI-02`, `UI-03`, `UI-04`, `UI-05`
-- **Success Criteria**:
-  1. Dashboard has a premium, glowing dark-theme layout with dynamic typography and transitions.
-  2. Four interactive sliders allow precise inputs for sepal/petal length/width.
-  3. Prediction display features an elegant voice/reveal-style character-by-character typing animation.
-  4. Visualization dashboard displays dataset scatter plots, heatmap, and accuracy curves.
+Plans:
+- [ ] 02-01: Build Flask backend and API routing
+
+### Phase 3: Interactive Dashboard UI & Visualizations
+**Goal**: Build a stunning, portfolio-ready interactive user interface with dynamic visualizations.
+**Depends on**: Phase 2
+**Requirements**: `UI-01`, `UI-02`, `UI-03`, `UI-04`, `UI-05`
+**Success Criteria**:
+  1. Frontend dashboard features a premium, responsive glassmorphism dark-theme with clean Google Fonts.
+  2. User can search, select tags, and enter custom skills dynamically.
+  3. Results display ranked cards with match details, progress bars, and overlapping skills.
+  4. Chart.js visualizes similarity scores and skill distributions dynamically.
+**Plans**: 1 plan
+
+Plans:
+- [ ] 03-01: Implement futuristic UI dashboard and Chart.js visualizations
 
 ### Phase 4: Polish & Documentation
-- **Goal**: Clean codebase and produce professional portfolio README.
-- **Requirements**: `POL-01`
-- **Success Criteria**:
-  1. Complete codebase contains clear, beginner-friendly comments.
-  2. README.md is formatted professionally, including setup details, ML pipeline discussion, and structure.
+**Goal**: Wrap up the project with UI animations, favorites tracking, and developer-friendly documentation.
+**Depends on**: Phase 3
+**Requirements**: `POL-01`
+**Success Criteria**:
+  1. Code contains clean, beginner-friendly comments and robust error handling.
+  2. Premium features (favorites list, search suggestions, typing animations) are fully operational.
+  3. README.md is formatted professionally, showing math formulas for TF-IDF/Cosine Similarity, execution guide, and flowcharts.
+**Plans**: 1 plan
+
+Plans:
+- [ ] 04-01: Refine UX, finalize code quality, and create README
+
+## Progress
+
+**Execution Order:**
+Phases execute in numeric order: 1 → 2 → 3 → 4
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. Recommendation Engine & Dataset | 0/1 | Not started | - |
+| 2. Backend REST API | 0/1 | Not started | - |
+| 3. Interactive Dashboard UI & Visualizations | 0/1 | Not started | - |
+| 4. Polish & Documentation | 0/1 | Not started | - |

@@ -1,12 +1,12 @@
-# Project: Iris Flower Predictor
+# Project: AI Tech Course Recommendation System
 
 ## What This Is
 
-A modern, portfolio-worthy machine learning web application that predicts Iris flower species using supervised learning and the K-Nearest Neighbors (KNN) algorithm. It features a Python Flask backend serving a futuristic, glassmorphism dark-themed dashboard frontend with interactive input sliders, real-time prediction, model confidence scores, and visualization graphs.
+A modern, portfolio-worthy AI-powered recommendation web application that suggests technology courses to users based on their skills and interests. It uses Content-Based Filtering with TF-IDF vectorization and Cosine Similarity on the backend (Flask/Python) and features a stunning, interactive glassmorphism dashboard on the frontend (HTML, CSS, JS, Chart.js) to display ranked recommendations with detailed match percentages.
 
 ## Core Value
 
-Demonstrate key machine learning and full-stack development concepts (supervised learning, classification, data preprocessing/scaling, model persistence, and Flask REST APIs) in a professional, interactive presentation layer.
+Demonstrate machine learning concepts (text preprocessing, feature extraction with TF-IDF, vector space models, and similarity metrics) through a premium, production-ready interactive presentation layer.
 
 ## Requirements
 
@@ -16,45 +16,44 @@ Demonstrate key machine learning and full-stack development concepts (supervised
 
 ### Active
 
-- [ ] **ML-01**: Preprocess the Iris dataset using `StandardScaler`, perform an 80/20 train-test split, and shuffle the data.
-- [ ] **ML-02**: Implement a `KNeighborsClassifier` (KNN) model with a default of `n_neighbors=5`, allowing the K value to be tunable.
-- [ ] **ML-03**: Train the model on the split dataset, serialize it using `pickle` or `joblib`, and save it under `model/iris_model.pkl`.
-- [ ] **ML-04**: Generate evaluation metrics (Accuracy Score, Confusion Matrix, Precision, Recall, F1 Score) and save visual charts.
-- [ ] **BACK-01**: Implement a Flask backend that serves the HTML/CSS/JS frontend.
-- [ ] **BACK-02**: Implement a `POST /predict` API endpoint that accepts features as JSON and returns predictions and confidence scores.
-- [ ] **BACK-03**: Load the saved KNN model and scaler in the Flask app for real-time predictions.
-- [ ] **UI-01**: Design a futuristic, dark-mode AI dashboard with responsive CSS grid layout, clean Google Fonts typography (e.g., Inter, Orbitron), and glassmorphism cards.
-- [ ] **UI-02**: Provide interactive sliders for the 4 Iris features: Sepal Length, Sepal Width, Petal Length, and Petal Width.
-- [ ] **UI-03**: Implement real-time prediction feedback and a loading typing/reveal animation.
-- [ ] **UI-04**: Build a visualization tab that renders dataset scatter plots, confusion matrix heatmaps, accuracy graphs, and K-value tuning graphs (using Matplotlib/Seaborn).
-- [ ] **UI-05**: Support a "Random Sample" testing feature to quickly fill values from the test set.
-- [ ] **POL-01**: Create a comprehensive and professional README.md including an installation guide, ML pipeline description, and screenshots.
+- [ ] **DATA-01**: Create a CSV dataset (`recommendation_engine/dataset.csv`) with 30-50 courses including title, tags, description, category, difficulty, rating, and duration.
+- [ ] **ENG-01**: Implement the Content-Based Filtering engine (`recommendation_engine/recommender.py`) using `TfidfVectorizer` and `cosine_similarity`.
+- [ ] **ENG-02**: Tokenize, lowercase, remove stop words, and build vector space models from course features (tags, description, category) and user interests.
+- [ ] **ENG-03**: Calculate cosine similarity, rank recommendations by similarity score, and return top matches (percentage and reasoning) without duplicate entries.
+- [ ] **BACK-01**: Set up a Flask backend (`app.py`) that initializes the recommender engine and serves the frontend dashboard.
+- [ ] **BACK-02**: Implement a `POST /recommend` endpoint accepting user interests as JSON and returning a ranked list of recommended courses.
+- [ ] **UI-01**: Build a premium, futuristic dark-mode dashboard (`templates/index.html`, `static/style.css`) using glassmorphism, glowing gradients, and smooth animations.
+- [ ] **UI-02**: Implement a responsive tag-based selection interface allowing search, selection of pre-configured tags, and addition of custom user interests.
+- [ ] **UI-03**: Render recommendation cards containing the course title, category, difficulty, match percentage, skill overlap, and recommendation reasoning.
+- [ ] **UI-04**: Embed interactive visualizations using Chart.js (e.g. match percentage bar charts and skill distribution radar/pie charts).
+- [ ] **UI-05**: Include premium details: loading typing animation, favorite/save course toggle, real-time recommendation updates, and search suggestions.
+- [ ] **POL-01**: Document the system details, TF-IDF and Cosine Similarity mathematical concepts, and installation guide in `README.md`.
 
 ### Out of Scope
 
-- Real-time model retraining on the user-facing web app (model is pre-trained and saved).
-- User accounts, databases, or cloud storage for prediction history.
-- General purpose chatbot (outside the specific chatbot project).
+- Collaborative filtering or user-to-user recommendations (Content-Based Filtering only).
+- User accounts, databases, or persistent database tables (CSV file storage and session-based caching/favorites only).
+- Running external machine learning models (like LLMs or transformers) for semantic embeddings (rely on TF-IDF vectorization).
 
 ## Context
 
-- **Timeline**: Internship/portfolio submission.
-- **Audience**: Technical interviewers and recruiters.
-- **Language**: Python, JavaScript, HTML, CSS.
+- **Subfolder**: The code files will be implemented inside the `recommendation_system/` subdirectory.
+- **Audience**: Technical recruiters and interviewers looking for AI/ML engineering capability.
+- **Libraries**: `scikit-learn`, `pandas`, `numpy`, `flask`.
 
 ## Constraints
 
-- Must be implemented inside the `Iris Flower Predictor/` subdirectory.
-- The model files and scaler files must be version-controlled and saved under `Iris Flower Predictor/model/`.
-- Styling must use Vanilla CSS (no Tailwind/Bootstrap unless explicitly asked, to maximize custom UI control).
+- **Tech Stack**: Backend is Python/Flask, Frontend is HTML, CSS, JavaScript (no Tailwind/Bootstrap, vanilla CSS for maximum design control).
+- **Architecture**: Core recommendation logic must run inside Python, utilizing Cosine Similarity and TF-IDF vectorization.
+- **Visuals**: Premium glassmorphism dark-mode UI with dynamic interactive elements and animations.
 
 ## Key Decisions
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| K-Nearest Neighbors | Requested supervised learning classifier for the Iris dataset | Approved |
-| Pickle/Joblib serialization | Standard python serialization for model persistence | Approved |
-| StandardScaler scaling | Essential for distance-based algorithms like KNN | Approved |
+| Content-Based Filtering | Target of the PRD to recommend items based on user interest profiles and course features | Approved |
+| TF-IDF Vectorization | Standard, robust technique for converting text documents into numerical vectors | Approved |
+| Cosine Similarity | Standard metric to calculate the angle between vectors, measuring text similarity independently of length | Approved |
 
 ---
 ## Evolution

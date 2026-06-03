@@ -1,56 +1,71 @@
-# Requirements
+# Requirements: AI Tech Course Recommendation System
+
+**Defined:** 2026-06-03
+**Core Value:** Provide high-quality course recommendations by representing interests and courses as TF-IDF vectors and ranking them using cosine similarity.
 
 ## v1 Requirements
 
-### Machine Learning (ML)
-- [x] **ML-01**: Preprocess the Iris dataset using `StandardScaler`, perform an 80/20 train-test split, and shuffle the data.
-- [x] **ML-02**: Implement a `KNeighborsClassifier` model with a default of `n_neighbors=5`, allowing the K value to be tunable.
-- [x] **ML-03**: Train the model on the split dataset, serialize it using `pickle` or `joblib`, and save it under `model/iris_model.pkl`.
-- [x] **ML-04**: Generate evaluation metrics (Accuracy Score, Confusion Matrix, Precision, Recall, F1 Score) and save visual charts.
+### Dataset
+- [ ] **DATA-01**: Create a structured recommendation dataset containing 30-50 courses under `recommendation_engine/dataset.csv` with columns: title, tags, description, category, difficulty, rating, and duration.
 
-### Backend (BACK)
-- [x] **BACK-01**: Implement a Flask backend that serves the HTML/CSS/JS frontend.
-- [x] **BACK-02**: Implement a `POST /predict` API endpoint that accepts features as JSON and returns predictions and confidence scores.
-- [x] **BACK-03**: Load the saved KNN model and scaler in the Flask app for real-time predictions.
+### Recommendation Engine
+- [ ] **ENG-01**: Implement the Content-Based Filtering recommendation logic using `TfidfVectorizer` and `cosine_similarity` in `recommendation_engine/recommender.py`.
+- [ ] **ENG-02**: Tokenize, lowercase, filter stop words, and build numerical vectors from course tags and user interests profile.
+- [ ] **ENG-03**: Calculate cosine similarity, rank recommendations by similarity score, and return top 5/10 matches, returning match percentages and skill overlap logic without duplicate entries.
 
-### Frontend & UI (UI)
-- [x] **UI-01**: Design a futuristic, dark-mode AI dashboard with responsive CSS grid layout, clean Google Fonts typography, and glassmorphism cards.
-- [x] **UI-02**: Provide interactive sliders for the 4 Iris features: Sepal Length, Sepal Width, Petal Length, and Petal Width.
-- [x] **UI-03**: Implement real-time prediction feedback and a loading/typing animation reveal effect.
-- [x] **UI-04**: Build a visualization tab that renders dataset scatter plots, confusion matrix heatmaps, accuracy graphs, and K-value tuning graphs.
-- [x] **UI-05**: Support a "Random Sample" testing feature to quickly fill values from the test set.
+### Backend REST API
+- [ ] **BACK-01**: Set up a Flask backend in `app.py` that loads the recommendation engine and serves static assets.
+- [ ] **BACK-02**: Implement a `POST /recommend` endpoint that accepts user interests as JSON and returns ranked courses with similarity percentages.
 
-### Polish & Quality (POL)
-- [x] **POL-01**: Create a comprehensive and professional README.md including an installation guide, ML pipeline description, and screenshots.
+### User Interface Dashboard
+- [ ] **UI-01**: Design a futuristic glassmorphism dark-mode UI layout with glowing gradient accents, smooth transitions, and responsive structure.
+- [ ] **UI-02**: Implement a dynamic user interest input system allowing tag selection, search auto-suggestions, and custom tag creation.
+- [ ] **UI-03**: Render recommendation output cards showing the course details, difficulty, duration, match score percentage, overlapping keywords, and recommendation reasons.
+- [ ] **UI-04**: Embed interactive data visualizations using Chart.js, rendering match percentage bar charts and interest distribution charts.
+- [ ] **UI-05**: Include UX details: typing typing animations, favorite/save course toggles, and clean loading state overlays.
 
----
+### Documentation & Packaging
+- [ ] **POL-01**: Provide a professional README.md with mathematical explanations (TF-IDF, Cosine Similarity equations), setup steps, and project architecture details.
 
-## v2 Requirements (Deferred)
-- [ ] **ML-05**: Support other classifiers (e.g., Support Vector Machines, Decision Trees) and compare metrics in real-time.
-- [ ] **UI-06**: AI chatbot assistant to guide users through ML concepts.
+## v2 Requirements
 
----
+### User Profiles & Accounts
+- **PROF-01**: Persistent user authentication and profile storage.
+- **PROF-02**: Historical user preference tracking and historical recommendations.
+
+### Advanced NLP
+- **NLP-01**: Semantic embeddings using SentenceTransformers (LLM embeddings) instead of standard TF-IDF.
 
 ## Out of Scope
-- Real-time model retraining on the user-facing web app.
-- User accounts, databases, or cloud storage for prediction history.
-- General purpose chatbot.
 
----
+| Feature | Reason |
+|---------|--------|
+| Collaborative Filtering | The project is explicitly focused on Content-Based Filtering. Collaborative filtering requires multiple active users' feedback. |
+| Database Storage | Simple CSV-based storage is requested for portfolio-ready transparency, avoiding complex SQL/NoSQL setup. |
+| Model Retraining | Courses are static; dynamic model fitting of TF-IDF is done per request or cached, no persistent retraining pipeline is required. |
+
 ## Traceability
 
-| Requirement ID | Phase | Plan | Status |
-|----------------|-------|------|--------|
-| **ML-01**      | Phase 1 | PLAN.md | Completed |
-| **ML-02**      | Phase 1 | PLAN.md | Completed |
-| **ML-03**      | Phase 1 | PLAN.md | Completed |
-| **ML-04**      | Phase 1 | PLAN.md | Completed |
-| **BACK-01**    | Phase 2 | PLAN.md | Completed |
-| **BACK-02**    | Phase 2 | PLAN.md | Completed |
-| **BACK-03**    | Phase 2 | PLAN.md | Completed |
-| **UI-01**      | Phase 3 | PLAN.md | Completed |
-| **UI-02**      | Phase 3 | PLAN.md | Completed |
-| **UI-03**      | Phase 3 | PLAN.md | Completed |
-| **UI-04**      | Phase 3 | PLAN.md | Completed |
-| **UI-05**      | Phase 3 | PLAN.md | Completed |
-| **POL-01**      | Phase 4 | PLAN.md | Completed |
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| DATA-01     | Phase 1 | Pending |
+| ENG-01      | Phase 1 | Pending |
+| ENG-02      | Phase 1 | Pending |
+| ENG-03      | Phase 1 | Pending |
+| BACK-01     | Phase 2 | Pending |
+| BACK-02     | Phase 2 | Pending |
+| UI-01       | Phase 3 | Pending |
+| UI-02       | Phase 3 | Pending |
+| UI-03       | Phase 3 | Pending |
+| UI-04       | Phase 3 | Pending |
+| UI-05       | Phase 3 | Pending |
+| POL-01      | Phase 4 | Pending |
+
+**Coverage:**
+- v1 requirements: 12 total
+- Mapped to phases: 12
+- Unmapped: 0 ✓
+
+---
+*Requirements defined: 2026-06-03*
+*Last updated: 2026-06-03 after initial definition*
