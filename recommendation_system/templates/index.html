@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusRec — AI Tech Course Recommendation System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom Styleheet -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="glow-accent-1"></div>
+    <div class="glow-accent-2"></div>
+
+    <div class="dashboard-wrapper">
+        <!-- HEADER -->
+        <header class="main-header glass-card">
+            <div class="logo-area">
+                <i class="fa-solid fa-brain-circuit logo-icon"></i>
+                <div class="logo-text">
+                    <h1>NEXUS<span>REC</span></h1>
+                    <span class="tagline">AI-Powered Content-Based Filtering Engine</span>
+                </div>
+            </div>
+            <div class="engine-specs">
+                <div class="spec-badge">
+                    <span class="label">Vectorizer</span>
+                    <span class="value">TF-IDF</span>
+                </div>
+                <div class="spec-badge">
+                    <span class="label">Similarity</span>
+                    <span class="value">Cosine</span>
+                </div>
+                <div class="spec-badge">
+                    <span class="label">Dataset Size</span>
+                    <span class="value" id="dataset-count">40 Courses</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT -->
+        <main class="dashboard-grid">
+            <!-- LEFT COLUMN: CONTROLS & INTERACTIVE INTERESTS -->
+            <section class="controls-panel">
+                <!-- Interest Input Card -->
+                <div class="glass-card panel-card">
+                    <div class="card-header">
+                        <i class="fa-solid fa-sliders header-icon"></i>
+                        <h2>User Preference Profile</h2>
+                    </div>
+                    
+                    <p class="section-desc">Select your tech interests to query the content-based recommendation model.</p>
+                    
+                    <!-- Search Input Box -->
+                    <div class="search-box-container">
+                        <div class="search-input-wrapper">
+                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                            <input type="text" id="interest-search" placeholder="Type a skill (e.g. Python, Docker)..." autocomplete="off">
+                            <button id="add-tag-btn" class="btn btn-primary">Add</button>
+                        </div>
+                        <!-- Autocomplete Suggestions Dropdown -->
+                        <div id="search-suggestions" class="suggestions-dropdown hidden"></div>
+                    </div>
+
+                    <!-- Selected Tags Container -->
+                    <div class="selected-tags-section">
+                        <h3>Active Interests:</h3>
+                        <div id="selected-tags" class="tags-container">
+                            <!-- JS will inject selected tags here -->
+                            <span class="no-tags-prompt">No interests selected. Showing top courses.</span>
+                        </div>
+                    </div>
+
+                    <!-- Predefined Tags List -->
+                    <div class="predefined-tags-section">
+                        <h3>Popular Keywords:</h3>
+                        <div id="predefined-tags" class="tags-container">
+                            <!-- JS will inject tags here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Saved Favorites Panel -->
+                <div class="glass-card panel-card favorites-card">
+                    <div class="card-header">
+                        <i class="fa-solid fa-heart header-icon favorite-icon-color"></i>
+                        <h2>Saved Courses</h2>
+                        <span id="favorites-badge" class="badge">0</span>
+                    </div>
+                    <div id="favorites-list" class="favorites-list-container">
+                        <!-- JS will inject saved courses here -->
+                        <p class="empty-favorites-prompt">Click the heart on any card to save it for later.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RIGHT COLUMN: RESULTS & VISUALIZATION -->
+            <section class="results-panel">
+                <!-- Visualizations Card -->
+                <div class="glass-card panel-card visualization-card">
+                    <div class="card-header">
+                        <i class="fa-solid fa-chart-column header-icon"></i>
+                        <h2>Similarity & Alignment Analytics</h2>
+                    </div>
+                    <div class="charts-grid">
+                        <div class="chart-container">
+                            <span class="chart-title">Cosine Similarity Scores (%)</span>
+                            <canvas id="scores-chart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <span class="chart-title">Course Category Coverage</span>
+                            <canvas id="categories-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendations Results Grid -->
+                <div class="recommendations-header-section">
+                    <div class="section-title-wrapper">
+                        <h2>Top Matches For You</h2>
+                        <span id="results-count" class="badge badge-accent">5 Recommendations</span>
+                    </div>
+                    <div class="results-controls">
+                        <label for="top-n-select">Show:</label>
+                        <select id="top-n-select" class="glass-select">
+                            <option value="3">3</option>
+                            <option value="5" selected>5</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Recommendation Cards Container -->
+                <div id="recommendations-grid" class="recommendations-grid-container">
+                    <!-- Loading typing state -->
+                    <div id="loading-spinner" class="loading-container hidden">
+                        <div class="loader-circle"></div>
+                        <p>Running TF-IDF feature mapping...</p>
+                    </div>
+                    <!-- JS will inject cards here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Script File -->
+    <script src="/static/script.js"></script>
+</body>
+</html>
