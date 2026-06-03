@@ -1,0 +1,775 @@
+/* ==========================================================================
+   IRIS NEURAL CLASSIFIER - PREMIUM GLASSMORPHISM SYSTEM
+   ========================================================================== */
+
+/* 1. Global Variables & Base Setup */
+:root {
+    --bg-dark: #07070a;
+    --bg-darker: #040406;
+    --card-bg: rgba(22, 22, 33, 0.45);
+    --card-border: rgba(255, 255, 255, 0.07);
+    
+    /* Neon Colors */
+    --color-cyan: #38bdf8;
+    --color-cyan-glow: rgba(56, 189, 248, 0.3);
+    
+    --color-purple: #a855f7;
+    --color-purple-glow: rgba(168, 85, 247, 0.3);
+    
+    --color-pink: #f43f5e;
+    --color-pink-glow: rgba(244, 63, 94, 0.3);
+
+    --color-text: #e2e8f0;
+    --color-text-muted: #94a3b8;
+    
+    /* Default Active theme is Cyan */
+    --active-glow: var(--color-cyan-glow);
+    --active-color: var(--color-cyan);
+    
+    --transition-smooth: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--color-text);
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0;
+}
+
+/* Background Stars and Glowing Sonars */
+.stars-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px),
+        radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px),
+        radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 40px);
+    background-size: 550px 550px, 350px 350px, 250px 250px;
+    background-position: 0 0, 40px 60px, 130px 270px;
+    opacity: 0.12;
+    z-index: -2;
+}
+
+.glow-bg-accent {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: -1;
+    opacity: 0.4;
+    mix-blend-mode: screen;
+}
+
+.glow-1 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, var(--color-purple) 0%, transparent 70%);
+    top: -50px;
+    left: -50px;
+    animation: pulseGlow 15s infinite alternate;
+}
+
+.glow-2 {
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, var(--color-cyan) 0%, transparent 70%);
+    bottom: -100px;
+    right: -100px;
+    animation: pulseGlow 20s infinite alternate-reverse;
+}
+
+@keyframes pulseGlow {
+    0% { transform: scale(1) translate(0, 0); opacity: 0.3; }
+    50% { transform: scale(1.15) translate(30px, -20px); opacity: 0.5; }
+    100% { transform: scale(0.9) translate(-10px, 10px); opacity: 0.25; }
+}
+
+/* 2. Container Layout */
+.dashboard-container {
+    width: 92%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    z-index: 1;
+}
+
+/* Header Styling */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    background: rgba(13, 13, 21, 0.4);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.icon-logo {
+    font-size: 2.2rem;
+    color: var(--color-cyan);
+    text-shadow: 0 0 10px var(--color-cyan-glow);
+    animation: rotateLogo 8s infinite linear;
+}
+
+@keyframes rotateLogo {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.logo-text h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #ffffff;
+}
+
+.logo-text h1 span {
+    color: var(--color-purple);
+}
+
+.logo-text p {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--color-text-muted);
+}
+
+/* Tab Navigation Buttons */
+.tab-navigation {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--card-border);
+    color: var(--color-text-muted);
+    padding: 10px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition-smooth);
+}
+
+.nav-btn:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.nav-btn.active {
+    color: #ffffff;
+    background: rgba(168, 85, 247, 0.2);
+    border-color: var(--color-purple);
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);
+}
+
+/* 3. Glassmorphism Card Styling */
+.glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: var(--transition-smooth);
+}
+
+.glass-card:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.header-icon {
+    font-size: 1.4rem;
+    color: var(--color-cyan);
+    background: rgba(56, 189, 248, 0.1);
+    padding: 10px;
+    border-radius: 12px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-header h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.card-header p {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+}
+
+/* 4. Tab Container Control */
+.tab-content {
+    display: none;
+    animation: fadeInTab 0.4s ease-out;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeInTab {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 5. Predictor Tab Layout */
+.grid-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 25px;
+}
+
+.form-card {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Sliders Styling */
+.sliders-container {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    flex-grow: 1;
+    margin-bottom: 25px;
+}
+
+.slider-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.slider-labels label {
+    color: #ffffff;
+}
+
+.value-display {
+    color: var(--color-cyan);
+    font-weight: 700;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 0.5px;
+}
+
+/* Customized HTML Sliders */
+.range-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    height: 8px;
+    border-radius: 4px;
+    outline: none;
+    transition: background 0.3s;
+}
+
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 3px solid var(--color-cyan);
+    cursor: pointer;
+    box-shadow: 0 0 10px var(--color-cyan-glow);
+    transition: var(--transition-smooth);
+}
+
+input[type=range]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    border-color: var(--color-purple);
+    box-shadow: 0 0 15px var(--color-purple-glow);
+}
+
+/* Action Buttons Styling */
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.btn {
+    flex: 1;
+    border: none;
+    padding: 14px 22px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Outfit', sans-serif;
+    transition: var(--transition-smooth);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--card-border);
+    color: var(--color-text);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--color-cyan) 0%, var(--color-purple) 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.25);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(168, 85, 247, 0.4);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* 6. Results Panel & Scan Effects */
+.results-card {
+    padding: 40px 30px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Scanner Grid Scanlines */
+.scanlines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%, 
+        rgba(0, 0, 0, 0.25) 50%
+    ), linear-gradient(
+        90deg,
+        rgba(255, 0, 0, 0.03),
+        rgba(0, 255, 0, 0.01),
+        rgba(0, 0, 255, 0.03)
+    );
+    background-size: 100% 4px, 6px 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.results-screen {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 3;
+}
+
+/* Result States */
+.result-state {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: scanPulse 2s infinite alternate;
+}
+
+.result-state.active {
+    display: flex;
+}
+
+/* Idle State Visuals */
+.scanner-icon-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.scanner-frame {
+    font-size: 7rem;
+    color: rgba(255, 255, 255, 0.05);
+    position: absolute;
+}
+
+.core-cube {
+    font-size: 3rem;
+    color: var(--color-cyan);
+    text-shadow: 0 0 15px var(--color-cyan-glow);
+    animation: bounceCube 3s infinite ease-in-out;
+}
+
+@keyframes bounceCube {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(180deg); }
+}
+
+#result-idle h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+#result-idle p {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    max-width: 250px;
+    line-height: 1.5;
+}
+
+/* Loading State Visuals */
+.spinner-sonar {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.spinner-sonar i {
+    font-size: 2.5rem;
+    color: var(--color-purple);
+}
+
+.sonar-wave {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid var(--color-purple);
+    opacity: 0;
+    animation: sonarEffect 1.5s infinite linear;
+}
+
+@keyframes sonarEffect {
+    0% { transform: scale(0.6); opacity: 1; }
+    100% { transform: scale(1.6); opacity: 0; }
+}
+
+#result-loading h3 {
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+    background: linear-gradient(90deg, #ffffff, var(--color-cyan), #ffffff);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shineText 2.5s infinite linear;
+}
+
+@keyframes shineText {
+    to { background-position: 200% center; }
+}
+
+#result-loading p {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+/* Complete State Visuals */
+.species-visualizer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+.classification-tag {
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--card-border);
+    padding: 5px 12px;
+    border-radius: 8px;
+    color: var(--color-text-muted);
+}
+
+.species-avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.02);
+    border: 3px solid var(--active-color);
+    box-shadow: 0 0 20px var(--active-glow);
+    transition: var(--transition-smooth);
+}
+
+.species-avatar i {
+    font-size: 2.5rem;
+    color: var(--active-color);
+    text-shadow: 0 0 10px var(--active-glow);
+}
+
+.orbitron-text {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+}
+
+#prediction-title {
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+    color: #ffffff;
+    text-shadow: 0 0 10px var(--active-glow);
+}
+
+/* Metrics Details Grid */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+.metric-item {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--card-border);
+    padding: 12px 15px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
+}
+
+.metric-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    letter-spacing: 1px;
+}
+
+.metric-value {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.metric-item #prediction-confidence {
+    color: var(--active-color);
+}
+
+/* Botanical Info Box */
+.botanical-info-box {
+    background: rgba(0, 0, 0, 0.2);
+    border-left: 3px solid var(--active-color);
+    padding: 15px;
+    border-radius: 0 14px 14px 0;
+    font-size: 0.85rem;
+    text-align: left;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+    max-width: 100%;
+}
+
+.botanical-info-box strong {
+    color: #ffffff;
+    display: block;
+    margin-bottom: 4px;
+}
+
+/* Dynamic Class GLows on Results Card */
+#results-card-container.prediction-setosa {
+    --active-color: var(--color-cyan);
+    --active-glow: var(--color-cyan-glow);
+    box-shadow: 0 10px 40px rgba(56, 189, 248, 0.15), inset 0 0 20px rgba(56, 189, 248, 0.05);
+    border-color: rgba(56, 189, 248, 0.25);
+}
+
+#results-card-container.prediction-versicolor {
+    --active-color: var(--color-purple);
+    --active-glow: var(--color-purple-glow);
+    box-shadow: 0 10px 40px rgba(168, 85, 247, 0.15), inset 0 0 20px rgba(168, 85, 247, 0.05);
+    border-color: rgba(168, 85, 247, 0.25);
+}
+
+#results-card-container.prediction-virginica {
+    --active-color: var(--color-pink);
+    --active-glow: var(--color-pink-glow);
+    box-shadow: 0 10px 40px rgba(244, 63, 94, 0.15), inset 0 0 20px rgba(244, 63, 94, 0.05);
+    border-color: rgba(244, 63, 94, 0.25);
+}
+
+
+/* 7. Analytics Tab Styling */
+.analytics-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 25px;
+    margin-bottom: 25px;
+}
+
+.info-icon {
+    font-size: 1.5rem;
+    color: var(--color-purple);
+}
+
+.analytics-header h2 {
+    font-size: 1.2rem;
+    color: #ffffff;
+}
+
+.analytics-header p {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+}
+
+.graph-card {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.img-container {
+    background: #111116;
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+}
+
+.img-container img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 10px;
+    object-fit: contain;
+    transition: var(--transition-smooth);
+}
+
+.graph-card:hover .img-container img {
+    transform: scale(1.03);
+}
+
+.graph-description {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+}
+
+/* 8. Footer Styling */
+.dashboard-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    margin-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+}
+
+.footer-links {
+    display: flex;
+    gap: 10px;
+}
+
+/* 9. Responsiveness */
+@media (max-width: 900px) {
+    .grid-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .results-card {
+        min-height: 380px;
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .dashboard-footer {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}

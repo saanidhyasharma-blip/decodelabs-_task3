@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iris Classification Dashboard — Neural AI Predictor</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Orbitron:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Styling -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="stars-overlay"></div>
+    <div class="glow-bg-accent glow-1"></div>
+    <div class="glow-bg-accent glow-2"></div>
+
+    <div class="dashboard-container">
+        <!-- Navigation Header -->
+        <header class="dashboard-header">
+            <div class="logo-area">
+                <i class="fa-solid fa-microchip icon-logo"></i>
+                <div class="logo-text">
+                    <h1>IRIS<span>NEURAL</span></h1>
+                    <p>SUPERVISED LEARNING KNN ENGINE</p>
+                </div>
+            </div>
+            <nav class="tab-navigation">
+                <button class="nav-btn active" id="tab-predictor-btn" onclick="switchTab('predictor')">
+                    <i class="fa-solid fa-gauge-high"></i> Predictor
+                </button>
+                <button class="nav-btn" id="tab-analytics-btn" onclick="switchTab('analytics')">
+                    <i class="fa-solid fa-chart-line"></i> Analytics
+                </button>
+            </nav>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="dashboard-main">
+            <!-- TAB 1: PREDICTOR -->
+            <section class="tab-content active" id="tab-predictor">
+                <div class="grid-layout">
+                    <!-- Control Panel (Sliders Form) -->
+                    <article class="glass-card form-card">
+                        <div class="card-header">
+                            <i class="fa-solid fa-sliders header-icon"></i>
+                            <div>
+                                <h2>Feature Input Panel</h2>
+                                <p>Adjust sepal and petal parameters for classification</p>
+                            </div>
+                        </div>
+
+                        <div class="sliders-container">
+                            <!-- Sepal Length -->
+                            <div class="slider-group">
+                                <div class="slider-labels">
+                                    <label for="sepal_length">Sepal Length</label>
+                                    <span class="value-display" id="sepal_length_val">5.8 cm</span>
+                                </div>
+                                <div class="range-wrapper">
+                                    <input type="range" id="sepal_length" min="4.0" max="8.0" step="0.1" value="5.8" oninput="updateSliderLabel(this)">
+                                    <div class="range-fill"></div>
+                                </div>
+                            </div>
+
+                            <!-- Sepal Width -->
+                            <div class="slider-group">
+                                <div class="slider-labels">
+                                    <label for="sepal_width">Sepal Width</label>
+                                    <span class="value-display" id="sepal_width_val">3.0 cm</span>
+                                </div>
+                                <div class="range-wrapper">
+                                    <input type="range" id="sepal_width" min="2.0" max="4.5" step="0.1" value="3.0" oninput="updateSliderLabel(this)">
+                                    <div class="range-fill"></div>
+                                </div>
+                            </div>
+
+                            <!-- Petal Length -->
+                            <div class="slider-group">
+                                <div class="slider-labels">
+                                    <label for="petal_length">Petal Length</label>
+                                    <span class="value-display" id="petal_length_val">3.8 cm</span>
+                                </div>
+                                <div class="range-wrapper">
+                                    <input type="range" id="petal_length" min="1.0" max="7.0" step="0.1" value="3.8" oninput="updateSliderLabel(this)">
+                                    <div class="range-fill"></div>
+                                </div>
+                            </div>
+
+                            <!-- Petal Width -->
+                            <div class="slider-group">
+                                <div class="slider-labels">
+                                    <label for="petal_width">Petal Width</label>
+                                    <span class="value-display" id="petal_width_val">1.2 cm</span>
+                                </div>
+                                <div class="range-wrapper">
+                                    <input type="range" id="petal_width" min="0.1" max="2.5" step="0.1" value="1.2" oninput="updateSliderLabel(this)">
+                                    <div class="range-fill"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="generateRandomSample()">
+                                <i class="fa-solid fa-shuffle"></i> Random Sample
+                            </button>
+                            <button type="button" class="btn btn-primary" onclick="predictSpecies()">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Predict Species
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Prediction Results Screen -->
+                    <article class="glass-card results-card" id="results-card-container">
+                        <!-- Scanning Lines overlay -->
+                        <div class="scanlines"></div>
+                        
+                        <div class="results-screen">
+                            <!-- Initial state -->
+                            <div id="result-idle" class="result-state active">
+                                <div class="scanner-icon-container">
+                                    <i class="fa-solid fa-expand scanner-frame"></i>
+                                    <i class="fa-solid fa-cube core-cube"></i>
+                                </div>
+                                <h3>Awaiting Classification</h3>
+                                <p>Adjust feature sliders and initiate neural prediction scan</p>
+                            </div>
+
+                            <!-- Loading State -->
+                            <div id="result-loading" class="result-state">
+                                <div class="spinner-sonar">
+                                    <div class="sonar-wave"></div>
+                                    <i class="fa-solid fa-spinner fa-spin"></i>
+                                </div>
+                                <h3 class="status-message">Analyzing Flower Features...</h3>
+                                <p>Running StandardScaler normalizer & KNN model (K=5)</p>
+                            </div>
+
+                            <!-- Completed prediction state -->
+                            <div id="result-complete" class="result-state">
+                                <div class="species-visualizer">
+                                    <span class="classification-tag">AI INFERENCE COMPLETE</span>
+                                    <div class="species-avatar" id="species-avatar-container">
+                                        <i id="species-icon" class="fa-solid fa-seedling"></i>
+                                    </div>
+                                    <h4 id="prediction-title" class="orbitron-text">Iris Setosa</h4>
+                                </div>
+                                
+                                <div class="metrics-grid">
+                                    <div class="metric-item">
+                                        <span class="metric-label">CONFIDENCE SCORE</span>
+                                        <span class="metric-value orbitron-text" id="prediction-confidence">97%</span>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span class="metric-label">CLASSIFIER ALGORITHM</span>
+                                        <span class="metric-value">K-Nearest Neighbors</span>
+                                    </div>
+                                </div>
+
+                                <div class="botanical-info-box" id="botanical-description">
+                                    <!-- Dynamic text updated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- TAB 2: ANALYTICS -->
+            <section class="tab-content" id="tab-analytics">
+                <div class="analytics-header glass-card">
+                    <i class="fa-solid fa-circle-info info-icon"></i>
+                    <div>
+                        <h2>Visualization & Performance Dashboard</h2>
+                        <p>Evaluate pipeline model metrics, feature separations, and hyperparameter tuning values.</p>
+                    </div>
+                </div>
+
+                <div class="analytics-grid">
+                    <!-- Graph 1: Feature Separation -->
+                    <article class="glass-card graph-card">
+                        <div class="card-header">
+                            <i class="fa-solid fa-chart-scatter header-icon"></i>
+                            <h3>Dataset Distribution</h3>
+                        </div>
+                        <div class="img-container">
+                            <img src="{{ url_for('static', filename='images/dataset_scatter.png') }}" alt="Dataset Scatter Plot">
+                        </div>
+                        <p class="graph-description">
+                            Scatter plot representing Sepal/Petal separations. Setosa shows distinct linear separation, while Versicolor and Virginica demonstrate minor overlaps, illustrating the importance of using distance metrics.
+                        </p>
+                    </article>
+
+                    <!-- Graph 2: Confusion Matrix -->
+                    <article class="glass-card graph-card">
+                        <div class="card-header">
+                            <i class="fa-solid fa-table-cells header-icon"></i>
+                            <h3>Confusion Matrix</h3>
+                        </div>
+                        <div class="img-container">
+                            <img src="{{ url_for('static', filename='images/confusion_matrix.png') }}" alt="Confusion Matrix Heatmap">
+                        </div>
+                        <p class="graph-description">
+                            Evaluation confusion matrix on 20% test samples (30 flowers). Demonstrates precision/recall metrics, tracking where classifications are correctly mapped and any edge case overlaps.
+                        </p>
+                    </article>
+
+                    <!-- Graph 3: Hyperparameter K Tuning -->
+                    <article class="glass-card graph-card">
+                        <div class="card-header">
+                            <i class="fa-solid fa-sliders-h header-icon"></i>
+                            <h3>K-Neighbors Tuning Graph</h3>
+                        </div>
+                        <div class="img-container">
+                            <img src="{{ url_for('static', filename='images/k_tuning_graph.png') }}" alt="KNN Accuracy vs K">
+                        </div>
+                        <p class="graph-description">
+                            Model performance curve across different K values. This chart shows validation accuracy testing $K$ neighbors from 1 to 15, confirming the choice of $K=5$ default.
+                        </p>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <footer class="dashboard-footer">
+            <p>&copy; 2026 Iris Neural Classifier Project • Designed for Internship Portfolio Submission</p>
+            <div class="footer-links">
+                <span>Model: KNN (n_neighbors=5)</span>
+                <span>•</span>
+                <span>Framework: Flask & Scikit-Learn</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- JS Logic -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
