@@ -1,34 +1,34 @@
-# Project State: Rule-Based AI Chatbot Project
+# Project State: Iris Flower Predictor
 
 ## Project Reference
 
 See: .planning/PROJECT.md (updated 2026-06-03)
 
-**Core value:** Provide an interactive, polished chatbot demonstrating control flow, dictionaries, and modern frontend styling.
-**Current focus:** Phase 1 — Backend Setup & Response Engine
+**Core value:** Modern ML web application demonstrating supervised learning classification (KNN) with Flask backend and futuristic dashboard.
+**Current focus:** Project setup completed. Ready for Phase 1.
 
 ## Current Milestone
 
-**v1.0 — Initial Chatbot Build**
+**v1.0 — Initial Iris Flower Predictor Release**
 
 | Phase | Name | Status | Progress |
 |-------|------|--------|----------|
-| 1 | Backend Setup & Response Engine | Pending | 0% |
-| 2 | Core Chat Interface | Pending | 0% |
-| 3 | JavaScript Interaction Logic | Pending | 0% |
-| 4 | Advanced Polish & Animations | Pending | 0% |
+| 1     | Machine Learning Pipeline | Pending | 0% |
+| 2     | Backend REST API | Pending | 0% |
+| 3     | Modern UI Dashboard | Pending | 0% |
+| 4     | Polish & Documentation | Pending | 0% |
 
 Progress: 0/4 phases complete
 
 ## Active Phase
 
-**Phase 1: Backend Setup & Response Engine**
+**Phase 1: Machine Learning Pipeline**
 - Status: Not started
 - Plans: None yet
 
 ## Recent Activity
 
-- 2026-06-03: Project initialized
+- 2026-06-03: Project initialized for Iris Flower Predictor
 
 ---
 *Last updated: 2026-06-03*

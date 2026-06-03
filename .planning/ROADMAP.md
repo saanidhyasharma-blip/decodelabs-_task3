@@ -1,60 +1,45 @@
-# Roadmap: Rule-Based AI Chatbot Project
+# Roadmap
 
-**Version:** 1.0
-**Milestone:** v1.0 — Initial Chatbot Build
-**Phases:** 4
-**Deadline:** 2026-06-10
+## Milestone: v1.0 — Initial Iris Flower Predictor Release
 
-## Phase Overview
+| Phase | Name | Goal | Requirements | Success Criteria |
+|---|---|---|---|---|
+| 1 | Machine Learning Pipeline | Preprocess data, train KNN model, export serialized model, and generate evaluation plots | `ML-01`, `ML-02`, `ML-03`, `ML-04` | 3 success criteria |
+| 2 | Backend REST API | Implement Flask backend, loading the serialized model to expose `/predict` endpoint | `BACK-01`, `BACK-02`, `BACK-03` | 2 success criteria |
+| 3 | Modern UI Dashboard | Build futuristic dark-mode UI with glassmorphism, input sliders, prediction reveal, and interactive plots | `UI-01`, `UI-02`, `UI-03`, `UI-04`, `UI-05` | 4 success criteria |
+| 4 | Polish & Documentation | Final code cleanup, styling polish, and generation of a professional README.md | `POL-01` | 2 success criteria |
 
-| # | Phase | Goal | Requirements | Success Criteria |
-|---|-------|------|--------------|------------------|
-| 1 | Backend Setup & Response Engine | Setup Flask server and dict-based chatbot logic | BACK-01 to BACK-06 | 3 |
-| 2 | Core Chat Interface | Build futuristic HTML structure and CSS style | UI-01 to UI-05 | 3 |
-| 3 | JavaScript Interaction Logic | Code message sending, UI updates, and scroll logic | INT-01, INT-02, INT-03, INT-05, INT-06 | 3 |
-| 4 | Advanced Polish & Animations | Implement typing effects, loading state, bot avatar, README | INT-04, POL-01 to POL-04 | 4 |
+---
 
 ## Phase Details
 
-### Phase 1: Backend Setup & Response Engine
-**Goal:** Initialize Flask environment in the `chatbot/` folder, define the core rule-based dictionary with 20+ predefined responses, and write the `/chat` route.
-**Requirements:** BACK-01, BACK-02, BACK-03, BACK-04, BACK-05, BACK-06
-**UI hint:** no
-**Success criteria:**
-1. Flask server starts successfully and is accessible on `http://127.0.0.1:5000/`.
-2. `/chat` route returns valid JSON response mapping inputs to dictionary values.
-3. Chatbot handles the "bye" and "exit" commands by returning the termination response.
+### Phase 1: Machine Learning Pipeline
+- **Goal**: Implement the complete data preprocessing, training, and evaluation workflow.
+- **Requirements**: `ML-01`, `ML-02`, `ML-03`, `ML-04`
+- **Success Criteria**:
+  1. `train_model.py` runs successfully, shuffling and splitting Scikit-learn's Iris dataset (80/20 split).
+  2. Model persists `iris_model.pkl` and `scaler.pkl` in the `model/` directory.
+  3. Evaluation metrics (accuracy, precision, recall, f1) are printed and confusion matrix heatmap and dataset scatter plots are saved under `static/images/` or `model/`.
 
-### Phase 2: Core Chat Interface
-**Goal:** Create a modern layout using HTML5 and Vanilla CSS with a dark futuristic glassmorphism theme, rounded chat bubbles, and a responsive layout.
-**Requirements:** UI-01, UI-02, UI-03, UI-04, UI-05
-**Depends on:** Phase 1
-**UI hint:** yes
-**Success criteria:**
-1. HTML file defines all structural components (sidebar, header, chat area, message container, footer input area, clear chat button).
-2. CSS style creates glassmorphism look (translucent backdrops, gradients, neon glow shadows, rounded bubbles).
-3. Layout is completely responsive on mobile viewports.
+### Phase 2: Backend REST API
+- **Goal**: Set up the Flask server to host the ML prediction endpoints.
+- **Requirements**: `BACK-01`, `BACK-02`, `BACK-03`
+- **Success Criteria**:
+  1. Flask server runs on port 5000 and serves static templates.
+  2. `POST /predict` accepts Iris feature dimensions as JSON and returns the correct class prediction (Setosa, Versicolor, Virginica) and confidence score.
 
-### Phase 3: JavaScript Interaction Logic
-**Goal:** Write client-side JS script to handle inputs from the input bar (via button click and Enter key), perform API requests to Flask, update the UI dynamically, format timestamps, and scroll the chat view.
-**Requirements:** INT-01, INT-02, INT-03, INT-05, INT-06
-**Depends on:** Phase 2
-**UI hint:** yes
-**Success criteria:**
-1. Messages are appended to the container upon sending, showing user message on right with timestamp.
-2. Enter key submits message. Clear button removes all messages from screen.
-3. Chat container automatically scrolls to the bottom when new messages are added.
+### Phase 3: Modern UI Dashboard
+- **Goal**: Create an outstanding, portfolio-ready visual dashboard.
+- **Requirements**: `UI-01`, `UI-02`, `UI-03`, `UI-04`, `UI-05`
+- **Success Criteria**:
+  1. Dashboard has a premium, glowing dark-theme layout with dynamic typography and transitions.
+  2. Four interactive sliders allow precise inputs for sepal/petal length/width.
+  3. Prediction display features an elegant voice/reveal-style character-by-character typing animation.
+  4. Visualization dashboard displays dataset scatter plots, heatmap, and accuracy curves.
 
-### Phase 4: Advanced Polish & Animations
-**Goal:** Enhance the UX with typing animation dots, a character-by-character voice typing output reveal, emoji responses, loading indicators, bot avatar, and documentation.
-**Requirements:** INT-04, POL-01, POL-02, POL-03, POL-04
-**Depends on:** Phase 3
-**UI hint:** yes
-**Success criteria:**
-1. Bot avatar and custom typing indicators animate while message is loading.
-2. Bot replies fade-in and reveal character-by-character for a more humanized, high-end feel.
-3. Clean, professional, and detailed README.md file documents installation and functionality.
-
----
-*Roadmap created: 2026-06-03*
-*Last updated: 2026-06-03 after initial creation*
+### Phase 4: Polish & Documentation
+- **Goal**: Clean codebase and produce professional portfolio README.
+- **Requirements**: `POL-01`
+- **Success Criteria**:
+  1. Complete codebase contains clear, beginner-friendly comments.
+  2. README.md is formatted professionally, including setup details, ML pipeline discussion, and structure.

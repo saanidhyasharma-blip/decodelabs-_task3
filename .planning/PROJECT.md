@@ -1,12 +1,12 @@
-# Rule-Based AI Chatbot Project
+# Project: Iris Flower Predictor
 
 ## What This Is
 
-A modern, beginner-friendly rule-based AI chatbot web application. It uses a Python Flask backend serving a responsive, futuristic frontend to provide interactive conversations with users based on predefined rules, control flows, and dictionaries, rather than machine learning models.
+A modern, portfolio-worthy machine learning web application that predicts Iris flower species using supervised learning and the K-Nearest Neighbors (KNN) algorithm. It features a Python Flask backend serving a futuristic, glassmorphism dark-themed dashboard frontend with interactive input sliders, real-time prediction, model confidence scores, and visualization graphs.
 
 ## Core Value
 
-Demonstrate key programming concepts (control flow, dictionaries/hash maps, and API integration) in a polished, portfolio-ready internship submission.
+Demonstrate key machine learning and full-stack development concepts (supervised learning, classification, data preprocessing/scaling, model persistence, and Flask REST APIs) in a professional, interactive presentation layer.
 
 ## Requirements
 
@@ -16,51 +16,45 @@ Demonstrate key programming concepts (control flow, dictionaries/hash maps, and 
 
 ### Active
 
-- [ ] Serve the chatbot frontend from a Flask backend (`BACK-01`)
-- [ ] Normalize inputs (lowercase & strip) and route via dictionary-based engine (`BACK-02`)
-- [ ] Accept chat queries at `POST /chat` and return response as JSON (`BACK-03`)
-- [ ] Handle 20+ predefined responses for required chatbot commands (`BACK-04`)
-- [ ] Support random response variations for greetings (`BACK-05`)
-- [ ] Provide exit flow displaying "Goodbye! Have a great day!" on "bye" or "exit" (`BACK-06`)
-- [ ] Render responsive mobile-friendly chat page layout (`UI-01`)
-- [ ] Style with dark, futuristic glassmorphism AI theme and neon glowing accents (`UI-02`)
-- [ ] Display chat bubbles (User on right, Bot on left) with avatars (`UI-03`)
-- [ ] Include clear chat button, input bar, and send button (`UI-04`)
-- [ ] Integrate clean Google Typography and scrollable area (`UI-05`)
-- [ ] Handle input submission via send button and Enter key (`INT-01`)
-- [ ] Store chat history temporarily in the DOM (`INT-02`)
-- [ ] Auto-scroll to the bottom of the conversation (`INT-03`)
-- [ ] Implement typing states and loading animations (`INT-04`)
-- [ ] Clear chat list on button click (`INT-05`)
-- [ ] Format and display messages with dynamic timestamps (`INT-06`)
-- [ ] Add emoji support in responses (`POL-01`)
-- [ ] Implement voice-like typing animation reveal effect (`POL-02`)
-- [ ] Add loading indicators and animations on bot replies (`POL-03`)
-- [ ] Provide a professional and elegant portfolio README (`POL-04`)
+- [ ] **ML-01**: Preprocess the Iris dataset using `StandardScaler`, perform an 80/20 train-test split, and shuffle the data.
+- [ ] **ML-02**: Implement a `KNeighborsClassifier` (KNN) model with a default of `n_neighbors=5`, allowing the K value to be tunable.
+- [ ] **ML-03**: Train the model on the split dataset, serialize it using `pickle` or `joblib`, and save it under `model/iris_model.pkl`.
+- [ ] **ML-04**: Generate evaluation metrics (Accuracy Score, Confusion Matrix, Precision, Recall, F1 Score) and save visual charts.
+- [ ] **BACK-01**: Implement a Flask backend that serves the HTML/CSS/JS frontend.
+- [ ] **BACK-02**: Implement a `POST /predict` API endpoint that accepts features as JSON and returns predictions and confidence scores.
+- [ ] **BACK-03**: Load the saved KNN model and scaler in the Flask app for real-time predictions.
+- [ ] **UI-01**: Design a futuristic, dark-mode AI dashboard with responsive CSS grid layout, clean Google Fonts typography (e.g., Inter, Orbitron), and glassmorphism cards.
+- [ ] **UI-02**: Provide interactive sliders for the 4 Iris features: Sepal Length, Sepal Width, Petal Length, and Petal Width.
+- [ ] **UI-03**: Implement real-time prediction feedback and a loading typing/reveal animation.
+- [ ] **UI-04**: Build a visualization tab that renders dataset scatter plots, confusion matrix heatmaps, accuracy graphs, and K-value tuning graphs (using Matplotlib/Seaborn).
+- [ ] **UI-05**: Support a "Random Sample" testing feature to quickly fill values from the test set.
+- [ ] **POL-01**: Create a comprehensive and professional README.md including an installation guide, ML pipeline description, and screenshots.
 
 ### Out of Scope
 
-- Machine Learning or LLM APIs — the project requires strict rule-based logic.
-- Persistent database storage (SQL/NoSQL) — history is stored temporarily on the client.
-- User accounts and login — simplified for single-session use.
+- Real-time model retraining on the user-facing web app (model is pre-trained and saved).
+- User accounts, databases, or cloud storage for prediction history.
+- General purpose chatbot (outside the specific chatbot project).
 
 ## Context
 
-- **Timeline:** Greenfield internship project.
-- **Audience:** Portfolio review and internship submission.
-- **Language:** Python, JavaScript, HTML, CSS.
+- **Timeline**: Internship/portfolio submission.
+- **Audience**: Technical interviewers and recruiters.
+- **Language**: Python, JavaScript, HTML, CSS.
 
 ## Constraints
 
-- **Tech Stack**: Flask backend, Vanilla JS, HTML, CSS. No Tailwind/Bootstrap unless requested (we'll use Vanilla CSS).
-- **Structure**: Strict folder organization (`app.py`, `templates/index.html`, `static/style.css`, `static/script.js`).
+- Must be implemented inside the `Iris Flower Predictor/` subdirectory.
+- The model files and scaler files must be version-controlled and saved under `Iris Flower Predictor/model/`.
+- Styling must use Vanilla CSS (no Tailwind/Bootstrap unless explicitly asked, to maximize custom UI control).
 
 ## Key Decisions
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Vanilla CSS styling | Allows maximum flexibility for the futuristic theme | — Pending |
-| Flask JSON API | Standard way to decouple frontend and backend | — Pending |
+| K-Nearest Neighbors | Requested supervised learning classifier for the Iris dataset | Approved |
+| Pickle/Joblib serialization | Standard python serialization for model persistence | Approved |
+| StandardScaler scaling | Essential for distance-based algorithms like KNN | Approved |
 
 ---
 ## Evolution
